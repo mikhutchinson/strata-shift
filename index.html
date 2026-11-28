@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171e20">
+  <meta name="description" content="An original falling-block game. Break full layers, settle the rock, and chain cave-ins.">
+  <title>Strata Shift</title>
+  <link rel="icon" href="./strata.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <canvas id="terrain" class="terrain" aria-hidden="true"></canvas>
+  <main class="workspace">
+    <header class="intro">
+      <div class="strata-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>Strata <span>Shift</span></h1>
+      <p class="premise">Fill a row to break a layer. Falling fragments can complete more rows and start a cascade.</p>
+    </header>
+
+    <div class="right-rail">
+      <section class="ledger" aria-label="Game statistics">
+        <dl class="stats">
+          <div class="score-stat">
+            <dt>Score</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div class="small-stat">
+            <dt>Rows</dt>
+            <dd id="rows">0</dd>
+          </div>
+          <div class="small-stat">
+            <dt>Best chain</dt>
+            <dd id="chain">—</dd>
+          </div>
+        </dl>
+        <div class="preview-panel">
+          <span class="eyelabel">Next</span>
+          <div class="preview-rock" id="preview" role="img" aria-label="Next rock"></div>
+          <span id="preview-name" class="preview-name" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <div class="session" role="group" aria-label="Game actions">
+        <button type="button" id="pause" class="utility" disabled>Pause</button>
+        <button type="button" id="restart" class="utility">Restart</button>
+      </div>
+    </div>
+
+    <section id="shaft" class="shaft" aria-label="Game board, 9 columns by 16 rows" aria-describedby="board-state" tabindex="-1">
+      <div class="shaft-heading">
+        <span class="eyelabel">Dig site</span>
+        <span id="board-state">Ready</span>
+      </div>
+      <div class="shaft-body">
+        <div class="depth" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span></div>
+        <div class="board-area">
+          <div id="board" class="board" aria-hidden="true"></div>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <h2 id="overlay-title">Ready to dig?</h2>
+              <p id="overlay-note" hidden></p>
+              <button id="overlay-action" class="primary" type="button">Start game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls" role="group" aria-label="Piece controls">
+      <button type="button" data-action="left" title="Move left (Left arrow)">Left</button>
+      <button type="button" data-action="rotate" title="Rotate (Up arrow)">Rotate</button>
+      <button type="button" data-action="right" title="Move right (Right arrow)">Right</button>
+      <button type="button" data-action="lower" title="Lower (Down arrow)">Lower</button>
+      <button type="button" data-action="drop" title="Drop (Space)">Drop</button>
+    </div>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <p class="mobile-premise">Fill a row to break a layer. Falling fragments can complete more rows and start a cascade.</p>
+      <h2 id="guide-title" class="eyelabel">Keyboard</h2>
+      <dl class="keys">
+        <div><dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Rotate</dt><dd><kbd>↑</kbd></dd></div>
+        <div><dt>Lower</dt><dd><kbd>↓</kbd></dd></div>
+        <div><dt>Drop</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Pause</dt><dd><kbd>P</kbd></dd></div>
+        <div><dt>Restart</dt><dd><kbd>R</kbd></dd></div>
+      </dl>
+    </section>
+    <p id="announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+    <noscript><p>Turn on JavaScript to play Strata Shift.</p></noscript>
+  </main>
+</body>
+</html>
