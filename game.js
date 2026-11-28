@@ -1,5 +1,5 @@
-import { COLUMNS, ROWS, ROCKS, Game, landingY } from './rules.mjs';
-import { drawTerrain } from './terrain.mjs';
+import { COLUMNS, ROWS, ROCKS, Game, landingY } from './rules.js';
+import { drawTerrain } from './terrain.js';
 
 const byId = id => document.getElementById(id);
 const board = byId('board');
